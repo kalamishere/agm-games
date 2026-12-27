@@ -1,0 +1,37 @@
+# Closes the games site at the start of 1 January 2027 (midnight, Central European Time).
+# To close it early: Actions > Close the meeting > Run workflow, and tick the box.
+name: Close the meeting
+on:
+  schedule:
+    - cron: '7 23 31 12 *'
+    - cron: '23 3 1 1 *'      # two later tries, in case GitHub skips or delays the first
+    - cron: '23 9 1 1 *'
+  workflow_dispatch:
+    inputs:
+      close_now:
+        description: 'Really close the site now'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Swap the games for the closed page
+        env:
+          CLOSE_NOW: ${{ inputs.close_now }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$CLOSE_NOW" != "true" ] && [ "$(date -u +%s)" -lt "$(date -u -d '2026-12-31T23:00:00Z' +%s)" ]; then
+            echo "Not time yet. Nothing changed."; exit 0
+          fi
+          for page in index.html order-in-the-hall.html agm-fighter.html; do cp closed.html "$page"; done
+          rm -f order-in-the-hall.png agm-fighter.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || { git commit -m "Meeting closed"; git push; }
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
