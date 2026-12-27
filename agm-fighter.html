@@ -48,13 +48,14 @@
   .pad button small { font-size: 8px; font-weight: 700; line-height: 1; opacity: .8; max-width: 56px; overflow: hidden; }
   .pad button.on { transform: translateY(4px); box-shadow: inset 0 -2px 0 rgba(0,0,0,.26), inset 0 3px 0 rgba(255,255,255,.2), 0 0 0 3px #14121c, 0 1px 0 3px rgba(0,0,0,.45); filter: brightness(1.15); }
   /* walking: one wide rocker, left and right halves */
-  #btnA, #btnD { bottom: 0; width: 84px; height: 78px; --c: #e8e0cc; }
-  #btnA { left: 0; border-radius: 26px 8px 8px 26px; } #btnD { left: 88px; border-radius: 8px 26px 26px 8px; }
+  #btnA, #btnD { bottom: 0; width: 72px; height: 68px; --c: rgba(232,224,204,.5); }     /* see-through: the room shows behind them */
+  #btnA.on, #btnD.on { --c: #f4eedd; }
+  #btnA { left: 0; border-radius: 26px 8px 8px 26px; } #btnD { left: 76px; border-radius: 8px 26px 26px 8px; }
   #btnA canvas, #btnD canvas { width: 40px; height: 40px; }
   /* the fight: ATTACK under the thumb, BLOCK beside it, P.O.O. a deliberate reach above */
-  #btnF { right: 0; bottom: 0; width: 84px; height: 84px; --c: #ffc93c; font-size: 12px; }
-  #btnG { right: 96px; bottom: 0; width: 76px; height: 76px; --c: #6cc4f5; font-size: 12px; }
-  #btnP { right: 10px; bottom: 100px; --c: #f0a878; }
+  #btnF { right: 0; bottom: 0; width: 78px; height: 78px; --c: #ffc93c; font-size: 12px; }
+  #btnG { right: 88px; bottom: 0; width: 68px; height: 68px; --c: #6cc4f5; font-size: 12px; }
+  #btnP { right: 8px; bottom: 92px; width: 62px; height: 62px; --c: #f0a878; }
   #btnP small { position: absolute; top: -5px; right: -5px; min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 5px; border-radius: 11px; background: #fff; color: #1a1622; box-shadow: 0 0 0 3px #14121c;
                 font: 900 13px/22px Verdana, Geneva, sans-serif; opacity: 1; }
   #btnP.out { filter: grayscale(1) brightness(.7); }
@@ -64,7 +65,7 @@
   /* SIMPLE hides what it doesn't use */
   body.simple #btnW, body.simple #btnS, body.simple #btnR, body.simple #btnH, body.simple #btnC, body.simple .pad small:not(#lblP) { display: none; }
   /* FULL RULES: six smaller buttons in two rows, jump and crouch above the rocker */
-  #btnW, #btnS { bottom: 90px; width: 84px; height: 46px; border-radius: 18px; --c: #b8b0d0; } #btnS { left: 88px; }
+  #btnW, #btnS { bottom: 78px; width: 72px; height: 56px; border-radius: 18px; --c: #b8b0d0; } #btnS { left: 76px; }
   body:not(.simple) #padR button { width: 66px; height: 66px; font-size: 10px; } body:not(.simple) #padR canvas { display: none; }
   body:not(.simple) #btnF { right: 0; bottom: 0; } #btnR { right: 76px; bottom: 0; --c: #ff9a6a; } body:not(.simple) #btnG { right: 152px; bottom: 0; }
   #btnH { right: 0; bottom: 78px; --c: #8a86a8; } body:not(.simple) #btnP { right: 76px; bottom: 78px; } #btnC { right: 152px; bottom: 78px; --c: #8fd8a0; }
@@ -2772,8 +2773,9 @@ function fit() {
     cv.style.left = left + 'px'; cv.style.top = top + 'px';
     view = { w: Math.ceil(vw / s), h: Math.ceil(vh / s), ox: left / s, oy: top / s };
     // nobody walks behind the buttons, which shrink a little on small phones and grow on tablets
-    const k = clamp(Math.min(vw / 740, vh / 300), 0.64, 1.25), pad = 12 + 172 * k, padR = 12 + (simple() ? 172 : 218) * k; app.style.setProperty('--k', k);
-    STAGE_LEFT = clamp((px('paddingLeft') + pad - left) / s, 12, 60); STAGE_RIGHT = W - clamp((px('paddingRight') + padR - left) / s, 12, 80);
+    const k = clamp(Math.min(vw / 852, vh / 340), 0.72, 1.25);
+    const pad = Math.max(px('paddingLeft'), 12) + 154 * k, padR = Math.max(px('paddingRight'), 12) + (simple() ? 164 : 224) * k; app.style.setProperty('--k', k);
+    STAGE_LEFT = clamp((pad - left) / s, 12, 90); STAGE_RIGHT = W - clamp((padR - left) / s, 12, 100);
     const m = document.getElementById('mute'); m.textContent = '\u266A';
     const bd = document.getElementById('backdrop'); bd.style.width = view.w * s + 'px'; bd.style.height = view.h * s + 'px';
   }
