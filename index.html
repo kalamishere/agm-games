@@ -30,6 +30,7 @@
   h2 { margin: 0 0 6px; font-size: 25px; line-height: 1.1; }
   div p { margin: 0 0 6px; }
   .how { color: #3a5c65; font-size: 15px; margin-bottom: 16px; }
+  [hidden] { display: none; }
   b { margin-top: auto; background: #ffd23f; border: 3px solid #10303a; border-radius: 12px; text-align: center; padding: 11px; font-size: 20px; }
   footer { text-align: center; padding: 0 16px max(28px, env(safe-area-inset-bottom)); font-size: 15px; }
 </style>
@@ -42,8 +43,10 @@
     <p class="how">About a minute. One thumb, phone upright.</p><b>Play</b></div></a>
   <a href="agm-fighter.html"><img class="pix" src="agm-fighter.png" alt="Two pixel-art people facing each other in a school canteen"><div>
     <h2>AGM Fighter</h2><p>Five agenda items, one patience bar. Survive the evening from the floor or the board.</p>
-    <p class="how">About three minutes. Two thumbs, turn your phone sideways.</p><b>Play</b></div></a>
+    <p class="how">About three minutes. Two thumbs, turn your phone sideways.</p>
+    <p class="how" id="tip" hidden>On an iPhone, Safari's bars squash the picture. For the full screen, tap Share, then Add to Home Screen, and open it from there.</p><b>Play</b></div></a>
 </main>
 <footer>All characters and heckles are made up. The hall closes on 1 January.</footer>
+<script>if (/iPhone/.test(navigator.userAgent) && !navigator.standalone) document.getElementById('tip').hidden = false;</script>
 </body>
 </html>
